@@ -2,20 +2,22 @@
 
 - Created a React app using Vite
 - Configured Tailwind CSS
+- Header
+- Login Form
+- Sign Up Form
 
+# Features
 
-# Features 
-- Login/Sign Up 
-    - Sign In / Sign up Form 
-    - redirect to Browse Page 
-- Browse (after authentication) 
-    - Header 
-    - Main Movie 
-        -Tailer in Background 
-        - Title & Description 
-        - MovieSuggestions 
-            - MovieLists * N
-            
+- Login/Sign Up
+  - Sign In / Sign up Form
+  - redirect to Browse Page
+- Browse (after authentication)
+  - Header
+  - Main Movie
+    -Tailer in Background
+    - Title & Description
+    - MovieSuggestions
+      - MovieLists \* N
 - Netflix GPT
-    - Search Bar 
-    - Movie Suggestions 
+  - Search Bar
+  - Movie Suggestions
