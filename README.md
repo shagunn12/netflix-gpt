@@ -3,8 +3,16 @@
 - Created a React app using Vite
 - Configured Tailwind CSS
 - Header
+- Routing of App
 - Login Form
 - Sign Up Form
+- Form Validation
+- useRef Hook
+- Firebase Setup
+- Deploying app to production
+- Create Sign Up User Account
+- Implement Sign In User API
+- Created our Redux Store with userSlice
 
 # Features
 
