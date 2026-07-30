@@ -29,6 +29,11 @@
 - Embedded the Youtube Video and make it autoplay and mute
 - Tailwind Classes to look MainContainer look awesome
 - Build Secondary Component
+- Build Movie List
+- Build Movie Card
+- TMDB Image CDN
+- Make the Browse Page amazing with Tailwind CSS
+- usePopularMovies, useTopRatedMovies, useUpcomingMovies custom hooks
 
 # Features
 
