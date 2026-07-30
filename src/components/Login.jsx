@@ -7,14 +7,13 @@ import {
   updateProfile,
 } from "firebase/auth";
 import { auth } from "../utils/firebase";
-import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { addUser } from "../utils/userSlice";
+import { BG_URL } from "../utils/constants";
 
 const Login = () => {
   const [isSignInForm, setIsSignForm] = useState(true);
   const [errorMessage, setErrorMessage] = useState(null);
-  const navigate = useNavigate();
   const dispatch = useDispatch();
 
   const email = useRef(null);
@@ -34,24 +33,6 @@ const Login = () => {
     );
     setErrorMessage(message);
     if (message) return;
-
-    if (isSignInForm) {
-      // Sign In Logic
-      signInWithEmailAndPassword(
-        auth,
-        email.current.value,
-        password.current.value,
-      )
-        .then((userCredential) => {
-          const user = userCredential.user;
-          navigate("/browse");
-        })
-        .catch((error) => {
-          const errorCode = error.code;
-          const errorMessage = error.message;
-          setErrorMessage(errorCode + "-" + errorMessage);
-        });
-    }
 
     if (!isSignInForm) {
       // Sign Up Logic
@@ -77,12 +58,26 @@ const Login = () => {
                   displayName: displayName,
                 }),
               );
-              navigate("/browse");
             })
             .catch((error) => {
               // An error occurred
               setErrorMessage(error.message);
             });
+        })
+        .catch((error) => {
+          const errorCode = error.code;
+          const errorMessage = error.message;
+          setErrorMessage(errorCode + "-" + errorMessage);
+        });
+    } else {
+      // Sign In Logic
+      signInWithEmailAndPassword(
+        auth,
+        email.current.value,
+        password.current.value,
+      )
+        .then((userCredential) => {
+          const user = userCredential.user;
         })
         .catch((error) => {
           const errorCode = error.code;
@@ -97,11 +92,7 @@ const Login = () => {
       <Header />
 
       <div className="absolute top-0 left-0 h-full w-full -z-10">
-        <img
-          className="w-full h-full object-cover"
-          src="https://cdn.mos.cms.futurecdn.net/rDJegQJaCyGaYysj2g5XWY.jpg"
-          alt="bg"
-        />
+        <img className="w-full h-full object-cover" src={BG_URL} alt="bg" />
       </div>
 
       <form
