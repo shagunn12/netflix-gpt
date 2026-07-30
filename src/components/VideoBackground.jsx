@@ -7,14 +7,11 @@ const VideoBackground = ({ movieId }) => {
   useMovieVideos(movieId);
 
   return (
-    <div className="w-screen aspect-video">
-      <video
-        src="/trailerVideo/supergirlTrailer.mp4"
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="w-screen aspect-v object-cover"
+    <div className="w-screen h-screen overflow-hidden">
+      <iframe
+        className="w-full h-full scale-150"
+        src="https://www.youtube.com/embed/2SvwX3ux_-8?autoplay=1&mute=1&controls=0"
+        allow="autoplay"
       />
     </div>
   );

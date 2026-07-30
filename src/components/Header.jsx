@@ -44,7 +44,7 @@ const Header = () => {
   }, []);
 
   return (
-    <div className="flex justify-between w-screen items-center absolute px-8 py-2 bg-linear-to-b from-black z-10">
+    <div className="flex justify-between w-screen items-center absolute px-8 py-2 bg-linear-to-b from-black z-50">
       <img className="w-40" src={LOGO_URL} alt="logo" />
 
       {user && (
