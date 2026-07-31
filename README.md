@@ -34,6 +34,9 @@
 - TMDB Image CDN
 - Make the Browse Page amazing with Tailwind CSS
 - usePopularMovies, useTopRatedMovies, useUpcomingMovies custom hooks
+- GPT Search Page
+- GPT Search Bar
+- (BONUS) Multi-language Feature
 
 # Features
 
