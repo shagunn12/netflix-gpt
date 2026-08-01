@@ -1,10 +1,12 @@
 import { useEffect } from "react";
 import { API_OPTIONS } from "../utils/constants";
 import { addNowPlayingMovies } from "../utils/moviesSlice";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 
 const useNowPlayingMovies = () => {
+
+    const nowPlayingMovies = useSelector(store => store.movies.nowPlayingMovies);
 
     // Fetch Data from TMDB API and Update Store
 
@@ -21,7 +23,7 @@ const useNowPlayingMovies = () => {
     };
 
     useEffect(() => {
-        getNowPlayingMovies();
+        !nowPlayingMovies && getNowPlayingMovies();
     }, []);
 }
 

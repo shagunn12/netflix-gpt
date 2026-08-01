@@ -1,10 +1,12 @@
 import { useEffect } from "react";
 import { API_OPTIONS } from "../utils/constants";
 import { addPopularMovies } from "../utils/moviesSlice";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 
 const usePopularMovies = () => {
+
+    const popularMovies = useSelector(store => store.movies.popularMovies);
 
     // Fetch Data from TMDB API and Update Store
 
@@ -21,7 +23,7 @@ const usePopularMovies = () => {
     };
 
     useEffect(() => {
-        getPopularMovies();
+        !popularMovies && getPopularMovies();
     }, []);
 }
 

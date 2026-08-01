@@ -1,10 +1,12 @@
 import { useEffect } from "react";
 import { API_OPTIONS } from "../utils/constants";
 import { addUpcomingMovies } from "../utils/moviesSlice";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 
 const useUpcomingMovies = () => {
+
+    const upcomingMovies = useSelector(store => store.movies.upcomingMovies);
 
     // Fetch Data from TMDB API and Update Store
 
@@ -21,7 +23,7 @@ const useUpcomingMovies = () => {
     };
 
     useEffect(() => {
-        getUpcomingMovies();
+        !upcomingMovies && getUpcomingMovies();
     }, []);
 }
 
