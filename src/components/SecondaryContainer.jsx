@@ -7,11 +7,11 @@ const SecondaryContainer = () => {
   return (
     <div className="bg-black">
       <div className="-mt-24 pl-12 relative z-50">
-        <MovieList title="Now Playing" movies={movies.nowPlayingMovies} />
-        <MovieList title="Top Rated" movies={movies.topRatedMovies} />
-        <MovieList title="Upcoming Movies" movies={movies.upcomingMovies} />
-        <MovieList title="Trending" movies={movies.nowPlayingMovies} />
-        <MovieList title="Popular" movies={movies.popularMovies} />
+        <MovieList listTitle="Now Playing" movies={movies.nowPlayingMovies} />
+        <MovieList listTitle="Top Rated" movies={movies.topRatedMovies} />
+        <MovieList listTitle="Upcoming Movies" movies={movies.upcomingMovies} />
+        <MovieList listTitle="Trending" movies={movies.nowPlayingMovies} />
+        <MovieList listTitle="Popular" movies={movies.popularMovies} />
       </div>
     </div>
   );

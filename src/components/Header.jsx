@@ -13,6 +13,7 @@ import {
 } from "../utils/constants";
 import { toggleGptSearchView } from "../utils/gptSlice";
 import { changeLanguage } from "../utils/configSlice";
+import netflixGptLogo from "../assets/netflixGPTLogo.png";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -60,7 +61,11 @@ const Header = () => {
 
   return (
     <div className="flex justify-between w-screen items-center absolute px-8 py-2 bg-linear-to-b from-black z-50">
-      <img className="w-40" src={LOGO_URL} alt="logo" />
+      <img
+        className="w-40"
+        src={isGptSearchPage ? netflixGptLogo : LOGO_URL}
+        alt="logo"
+      />
 
       {user && (
         <div className="flex items-center relative m-5">

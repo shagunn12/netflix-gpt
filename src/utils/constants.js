@@ -6,7 +6,7 @@ export const API_OPTIONS = {
     method: 'GET',
     headers: {
         accept: 'application/json',
-        Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJmY2ZkNzcxZTU0OTQ5NDQzNWUzOGMyYmY5NmNhZmY5ZSIsIm5iZiI6MTc4NTI0NDU4My4yMDIsInN1YiI6IjZhNjhhYmE3YTY1ODNlM2I5YmZjN2IwZCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.xqaPPBT8WNyD6Oeiw-zfFeB7wO9MIokXQMz_xdp3XRM'
+        Authorization: `Bearer ${import.meta.env.VITE_TMDB_ACCESS_TOKEN}`,
     }
 };
 
@@ -18,4 +18,6 @@ export const SUPPORTED_LANGUAGES = [
     { identifier: "en", name: "English" },
     { identifier: "hindi", name: "Hindi" },
     { identifier: "spanish", name: "Spanish" },
-    { identifier: "nepali", name: "Nepali" }]
+    { identifier: "nepali", name: "Nepali" }
+]
+

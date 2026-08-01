@@ -6,7 +6,11 @@ const GptSearch = () => {
   return (
     <div>
       <div className="absolute -z-10">
-        <img className="w-screen h-screen" src={GPT_BG_URL} alt="gpt-bg-logo" />
+        <img
+          className="min-h-screen bg-cover bg-center bg-fixed"
+          src={GPT_BG_URL}
+          alt="gpt-bg-logo"
+        />
       </div>
       <GptSearchBar />
       <GptMovieSuggestions />
