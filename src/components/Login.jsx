@@ -97,7 +97,7 @@ const Login = () => {
 
       <form
         onSubmit={(e) => e.preventDefault()}
-        className="w-3/12 absolute p-12 bg-black/80 my-36 mx-auto right-0 left-0 text-white rounded-lg"
+        className="w-10/12 sm:w-7/12 md:w-5/12 lg:w-4/12 xl:w-3/12 absolute p-6 sm:p-8 lg:p-12 bg-black/80 my-32 sm:my-28 lg:my-40 mx-auto right-0 left-0 text-white rounded-lg"
       >
         <h1 className="text-bold text-3xl py-4">
           {isSignInForm ? "Sign In" : "Sign Up"}
