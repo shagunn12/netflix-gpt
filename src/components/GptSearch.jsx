@@ -4,14 +4,13 @@ import { GPT_BG_URL } from "../utils/constants";
 
 const GptSearch = () => {
   return (
-    <div>
-      <div className="absolute -z-10">
-        <img
-          className="min-h-screen bg-cover bg-center bg-fixed"
-          src={GPT_BG_URL}
-          alt="gpt-bg-logo"
-        />
-      </div>
+    <div className="relative min-h-screen">
+      <img
+        className="fixed inset-0 -z-10 h-full w-full object-cover"
+        src={GPT_BG_URL}
+        alt="gpt-bg"
+      />
+
       <GptSearchBar />
       <GptMovieSuggestions />
     </div>

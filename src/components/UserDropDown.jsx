@@ -3,7 +3,7 @@ import { signOut } from "firebase/auth";
 import { auth } from "../utils/firebase";
 import { useNavigate } from "react-router-dom";
 
-const UserDropDown = () => {
+const UserDropDown = ({ user }) => {
   const [isSignOut, setIsSignOut] = useState(false);
   const navigate = useNavigate();
 
@@ -17,8 +17,11 @@ const UserDropDown = () => {
   };
 
   return (
-    <div className="absolute -right-4 top-12 text-white z-50">
-      <ul className="w-56 bg-[#1f1f1f] rounded-xl m-4 py-2 text-left">
+    <div className="absolute right-0 top-full font-semibold mt-2 text-white z-50">
+      <ul className="w-44 md:w-56 bg-[#1f1f1f] rounded-xl py-2 text-left text-sm md:text-base shadow-xl">
+        <li className="md:hidden m-2 px-1 py-2 font-bold text-gray-400">
+          {user.displayName}
+        </li>
         <li className="m-2 px-1 py-2 whitespace-nowrap cursor-pointer hover:bg-gray-700 rounded-lg">
           Manage Profiles
         </li>

@@ -1,9 +1,8 @@
 import { useState, useEffect } from "react";
 import UserDropDown from "./UserDropDown";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../utils/firebase";
-import { useDispatch } from "react-redux";
 import { addUser, removeUser } from "../utils/userSlice";
 import { useNavigate } from "react-router-dom";
 import {
@@ -53,26 +52,26 @@ const Header = () => {
         dispatch(removeUser());
         navigate("/");
       }
-
-      // Unsubscribe when component unmount
-      return () => unsubscribe();
     });
+
+    // Unsubscribe when component unmount
+    return () => unsubscribe();
   }, []);
 
   return (
-    <div className="flex justify-between w-screen items-center absolute px-8 py-2 bg-linear-to-b from-black z-50">
+    <div className="absolute z-50 w-full flex flex-row items-center justify-between px-3 sm:px-4 md:px-8 pt-4 pb-2 bg-linear-to-b from-black">
       <img
-        className="w-40"
+        className="w-24 sm:w-28 md:w-40 h-10 sm:h-12 md:h-16 object-contain shrink-0"
         src={isGptSearchPage ? netflixGptLogo : LOGO_URL}
         alt="logo"
       />
 
       {user && (
-        <div className="flex items-center relative m-5">
+        <div className="flex h-10 sm:h-12 md:h-16 items-center justify-end relative gap-1.5 sm:gap-2 md:gap-4">
           {isGptSearchPage && (
             <select
               onChange={handleLanguageChange}
-              className="px-2 py-1.5 m-4 bg-[#bd1c1c] text-white font-semibold rounded-lg cursor-pointer hover:bg-[#0a48ad]/80"
+              className="h-8 sm:h-9 max-w-20 sm:max-w-none px-1 sm:px-2 bg-[#bd1c1c] text-white text-xs sm:text-sm font-semibold rounded-lg cursor-pointer"
             >
               {SUPPORTED_LANGUAGES.map((lang) => (
                 <option key={lang.identifier} value={lang.identifier}>
@@ -81,20 +80,28 @@ const Header = () => {
               ))}
             </select>
           )}
+
           <button
-            className="px-2 py-1 m-4 bg-[#0a48ad] text-white font-semibold rounded-lg cursor-pointer hover:bg-[#0a48ad]/80"
+            className="h-8 sm:h-9 px-2 bg-[#0a48ad] text-white text-xs sm:text-sm font-semibold rounded-lg cursor-pointer hover:bg-[#0a48ad]/80 whitespace-nowrap"
             onClick={handleGptSearchClick}
           >
             {isGptSearchPage ? "Home Page" : "GPT Search"}
           </button>
-          <h1 className="font-bold text-white mr-2">{user.displayName}</h1>
-          <img
-            className="w-12 h-12 rounded-2xl cursor-pointer"
-            src={USERICON_URL}
-            alt="userIcon"
-            onClick={toggleDropDownMenu}
-          />
-          {isOpen && <UserDropDown />}
+
+          <h1 className="hidden md:block font-bold text-white">
+            {user.displayName}
+          </h1>
+
+          <div className="relative shrink-0">
+            <img
+              className="w-8 h-8 sm:w-9 sm:h-9 md:w-12 md:h-12 rounded-xl cursor-pointer"
+              src={USERICON_URL}
+              alt="userIcon"
+              onClick={toggleDropDownMenu}
+            />
+
+            {isOpen && <UserDropDown user={user} />}
+          </div>
         </div>
       )}
     </div>

@@ -1,5 +1,5 @@
 const Error = () => {
-  return <div>Somethin Went Wrong</div>;
+  return <div>Something Went Wrong</div>;
 };
 
 export default Error;
